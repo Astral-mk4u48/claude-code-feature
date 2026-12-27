@@ -1,0 +1,37 @@
+{
+  "name": "claude-code-feature",
+  "version": "1.0.0",
+  "description": "Developer workbench for scoping, generating, and exporting Claude Code feature implementations, unified git patches, and execution plans for open-source repositories.",
+  "author": "Pavan <Pavan.sankiliraj@gmail.com>",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.31.0",
+    "next": "^15.3.1",
+    "pino": "^9.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.11",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.3.1",
+    "tailwindcss": "4.1.11",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

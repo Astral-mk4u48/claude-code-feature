@@ -1,0 +1,124 @@
+/*
+ * Visual Direction: Drafting Slate
+ * Palette: Cool-slate tinted neutrals (hue 248) + Technical Blueprint Navy (#0F4C81)
+ * Typography: Plus Jakarta Sans (UI) + JetBrains Mono (code, diffs, CLI metadata)
+ * Layout: Left-aligned split workbench with 1px structural rules and 4px/8px spacing scale
+ * Memorable Principle: Live Feature Spec -> Unified Git Patch & Claude Code Execution Plan
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-canvas: oklch(98.2% 0.004 248);
+  --color-surface: oklch(100% 0 0);
+  --color-well: oklch(95.6% 0.006 248);
+  --color-well-hover: oklch(93.2% 0.008 248);
+
+  --color-ink: oklch(19.5% 0.015 256);
+  --color-ink-secondary: oklch(34.5% 0.014 254);
+  --color-ink-muted: oklch(48.5% 0.012 254);
+
+  --color-rule: oklch(89.5% 0.008 248);
+  --color-rule-strong: oklch(81.5% 0.010 248);
+
+  --color-accent: oklch(41.5% 0.105 248);
+  --color-accent-hover: oklch(35.5% 0.105 248);
+  --color-accent-soft: oklch(95.2% 0.018 248);
+  --color-accent-ink: oklch(100% 0 0);
+
+  --color-diff-add: oklch(41% 0.105 152);
+  --color-diff-add-bg: oklch(96.2% 0.024 152);
+  --color-diff-del: oklch(47% 0.145 24);
+  --color-diff-del-bg: oklch(96.5% 0.022 24);
+  --color-diff-hunk: oklch(41.5% 0.105 248);
+  --color-diff-hunk-bg: oklch(95.8% 0.016 248);
+
+  --color-danger: oklch(47% 0.155 24);
+  --color-danger-bg: oklch(96.8% 0.022 24);
+  --color-danger-border: oklch(85% 0.065 24);
+
+  --color-warn: oklch(49% 0.125 72);
+  --color-warn-bg: oklch(96.8% 0.028 72);
+  --color-warn-border: oklch(86% 0.065 72);
+
+  --color-ok: oklch(41% 0.105 152);
+  --color-ok-bg: oklch(96.2% 0.024 152);
+  --color-ok-border: oklch(84% 0.055 152);
+
+  --color-code-bg: oklch(18.5% 0.014 252);
+  --color-code-gutter: oklch(22.5% 0.015 252);
+  --color-code-ink: oklch(93.5% 0.006 248);
+  --color-code-muted: oklch(64% 0.012 248);
+  --color-code-rule: oklch(28.5% 0.015 252);
+
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-overlay: 0 4px 12px -2px oklch(19.5% 0.025 252 / 0.08), 0 12px 28px -4px oklch(19.5% 0.025 252 / 0.12);
+  --shadow-popover: 0 2px 6px -1px oklch(19.5% 0.025 252 / 0.06), 0 8px 18px -4px oklch(19.5% 0.025 252 / 0.09);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-accent);
+  --muted: var(--color-well);
+  --border: var(--color-rule);
+  --ring: var(--color-accent);
+  --destructive: var(--color-danger);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes field-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-field-shake {
+  animation: field-shake 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
