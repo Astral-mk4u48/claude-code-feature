@@ -13,11 +13,13 @@ build/
 # Logs and caches
 *.log
 npm-debug.log*
-.tsbuildinfo
+*.tsbuildinfo
+next-env.d.ts
 coverage/
 
 # Vercel
 .vercel
+.vercel-url
 
 # OS
 .DS_Store
