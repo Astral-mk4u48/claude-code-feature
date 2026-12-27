@@ -88,6 +88,8 @@ describe("generateFeatureBundle", () => {
       expect(bundle.diff.patch).toContain("diff --git a/");
       expect(bundle.claudePlan.claudeCommand).toContain("claude -p ");
       expect(bundle.claudePlan.applyScript).toContain("git checkout -b ");
+      expect(bundle.claudePlan.prTemplateMarkdown).toContain("## Summary");
+      expect(bundle.claudePlan.prTemplateMarkdown).toContain(preset.spec.featureName);
     }
   });
 

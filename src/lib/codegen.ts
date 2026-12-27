@@ -12,6 +12,7 @@ export interface ClaudeCodePlan {
   branchName: string;
   specFilename: string;
   specMarkdown: string;
+  prTemplateMarkdown: string;
   claudeCommand: string;
   applyScriptFilename: string;
   applyScript: string;
@@ -1410,10 +1411,26 @@ fi
 
   const estimatedPromptTokens = Math.ceil((specMarkdown.length + inlinePrompt.length) / 4);
 
+  const prTemplateMarkdown = `## Summary
+Add **${input.featureName}** to \`${repoName}\` on branch \`${branchName}\`.
+
+${input.description}
+
+## Files Added
+${fileListMd}
+
+## Verification
+${verifyMd}
+
+## Acceptance Checklist
+${criteriaMd}
+`;
+
   return {
     branchName,
     specFilename,
     specMarkdown,
+    prTemplateMarkdown,
     claudeCommand,
     applyScriptFilename,
     applyScript,
