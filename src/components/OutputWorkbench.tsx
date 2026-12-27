@@ -389,7 +389,15 @@ export function OutputWorkbench({
                   subtitle="Scoped specification brief read by Claude Code before editing files"
                   content={bundle.claudePlan.specMarkdown}
                   copyLabel="Copy Brief"
-                  maxHeightClass="max-h-[360px]"
+                  maxHeightClass="max-h-[320px]"
+                />
+
+                <CodeViewer
+                  title="Upstream Pull Request Template"
+                  subtitle="Ready-to-paste PR summary and verification checklist after Claude Code finishes"
+                  content={bundle.claudePlan.prTemplateMarkdown}
+                  copyLabel="Copy PR Body"
+                  maxHeightClass="max-h-[260px]"
                 />
               </div>
             ) : null}
